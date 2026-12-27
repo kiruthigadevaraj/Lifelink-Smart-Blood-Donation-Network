@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LifeLink - Smart Blood Donation Network</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="hero-image">
+        <img src="{{ url_for('static', filename='images/blood_donation.png') }}"
+             alt="Blood Donation">
+    </div>
+
+    <div class="hero">
+        <h1>🩸 LifeLink</h1>
+
+        <h3>Donate Blood, Save Lives ❤️</h3>
+
+        <p>
+            Connecting Blood Donors, Hospitals and Patients
+            through one smart platform.
+        </p>
+    </div>
+
+    <br>
+
+    <a href="/donor_register">
+        <button>🩸 Register as Donor</button>
+    </a>
+
+    <br><br>
+
+    <h2>🏥 Hospital</h2>
+
+    <a href="/hospital_register">
+        <button>🏥 Hospital Register</button>
+    </a>
+
+    <br><br>
+
+    <a href="/hospital_login">
+        <button>🔐 Hospital Login</button>
+    </a>
+
+    <br><br>
+
+    <h2>👨‍💼 Admin</h2>
+
+    <a href="/admin_login">
+        <button>🔐 Admin Login</button>
+    </a>
+
+</div>
+
+</body>
+</html>

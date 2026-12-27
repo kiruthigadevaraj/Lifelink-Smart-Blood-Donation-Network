@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Profile | LifeLink</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="dashboard-nav">
+
+    <div class="dashboard-logo">
+        🩸 LifeLink
+    </div>
+
+    <div class="dashboard-links">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/search">Find Donor</a>
+        <a href="/emergency">Emergency</a>
+        <a href="/profile">My Profile</a>
+        <a href="/logout" class="logout-link">Logout</a>
+    </div>
+
+</nav>
+
+
+<!-- PAGE HEADER -->
+
+<section class="page-header">
+
+    <p class="welcome-label">PROFILE SETTINGS</p>
+
+    <h1>✏️ Edit Profile</h1>
+
+    <p>
+        Update your contact details and donor availability.
+    </p>
+
+</section>
+
+
+<!-- EDIT FORM -->
+
+<section class="edit-profile-section">
+
+    <div class="edit-profile-card">
+
+        <div class="edit-profile-title">
+
+            <div class="edit-icon">
+                👤
+            </div>
+
+            <div>
+                <h2>Update Your Information</h2>
+                <p>
+                    Keep your information up to date so donors and patients
+                    can contact you when needed.
+                </p>
+            </div>
+
+        </div>
+
+
+        <form method="POST">
+
+            <label>Phone Number</label>
+
+            <input
+                type="tel"
+                name="phone"
+                value="{{ donor[0] }}"
+                placeholder="Enter phone number"
+                required
+            >
+
+
+            <label>City</label>
+
+            <input
+                type="text"
+                name="city"
+                value="{{ donor[1] }}"
+                placeholder="Enter your city"
+                required
+            >
+
+
+            <label>Donor Availability</label>
+
+            <select name="available" required>
+
+                <option value="Yes"
+                    {% if donor[2] == "Yes" %}selected{% endif %}>
+                    Available
+                </option>
+
+                <option value="No"
+                    {% if donor[2] == "No" %}selected{% endif %}>
+                    Not Available
+                </option>
+
+            </select>
+
+
+            <div class="edit-profile-actions">
+
+                <button type="submit" class="save-profile-button">
+                    💾 Save Changes
+                </button>
+
+                <a href="/profile">
+                    <button type="button" class="cancel-profile-button">
+                        Cancel
+                    </button>
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-logo">
+        🩸 LifeLink
+    </div>
+
+    <p>
+        Smart Blood Donation Network
+    </p>
+
+    <p class="copyright">
+        © 2026 LifeLink. Every Drop Saves a Life ❤️
+    </p>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registered Hospitals | LifeLink</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="dashboard-nav">
+
+    <div class="dashboard-logo">
+        🩸 LifeLink
+    </div>
+
+    <div class="dashboard-links">
+
+        <a href="/admin_dashboard">
+            Dashboard
+        </a>
+
+        <a href="/view_donors">
+            Donors
+        </a>
+
+        <a href="/view_hospitals">
+            Hospitals
+        </a>
+
+        <a href="/blood_requests">
+            Requests
+        </a>
+
+        <a href="/logout" class="logout-link">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- PAGE HEADER -->
+
+<section class="page-header">
+
+    <p class="welcome-label">
+        HOSPITAL MANAGEMENT
+    </p>
+
+    <h1>🏥 Registered Hospitals</h1>
+
+    <p>
+        View hospitals registered on the LifeLink blood donation network.
+    </p>
+
+</section>
+
+
+<!-- HOSPITAL TABLE -->
+
+<section class="admin-table-section">
+
+    {% if hospitals %}
+
+    <div class="admin-table-wrapper">
+
+        <table class="admin-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Hospital Name</th>
+
+                    <th>Email</th>
+
+                    <th>Phone</th>
+
+                    <th>City</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            {% for hospital in hospitals %}
+
+                <tr>
+
+                    <td>
+                        <strong>
+                            {{ hospital[0] }}
+                        </strong>
+                    </td>
+
+                    <td>
+                        {{ hospital[1] }}
+                    </td>
+
+                    <td>
+                        {{ hospital[2] }}
+                    </td>
+
+                    <td>
+                        {{ hospital[3] }}
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="admin-no-data">
+
+        <div class="admin-no-data-icon">
+            🏥
+        </div>
+
+        <h2>No Hospitals Registered</h2>
+
+        <p>
+            There are currently no hospitals in the LifeLink system.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+
+<!-- BACK -->
+
+<div class="admin-back">
+
+    <a href="/admin_dashboard">
+        ← Back to Admin Dashboard
+    </a>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-logo">
+        🩸 LifeLink
+    </div>
+
+    <p>
+        Smart Blood Donation Network
+    </p>
+
+    <p class="copyright">
+        © 2026 LifeLink. Every Drop Saves a Life ❤️
+    </p>
+
+</footer>
+
+
+</body>
+</html>

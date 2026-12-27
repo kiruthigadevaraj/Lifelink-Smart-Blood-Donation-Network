@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Emergency Blood Request | LifeLink</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="dashboard-nav">
+
+    <div class="dashboard-logo">
+        🩸 LifeLink
+    </div>
+
+    <div class="dashboard-links">
+
+        <a href="/dashboard">
+            Dashboard
+        </a>
+
+        <a href="/search">
+            Find Donor
+        </a>
+
+        <a href="/emergency">
+            Emergency
+        </a>
+
+        <a href="/profile">
+            My Profile
+        </a>
+
+        <a href="/logout" class="logout-link">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- HEADER -->
+
+<section class="emergency-page-header">
+
+    <div class="emergency-header-content">
+
+        <span class="emergency-label">
+            🚨 URGENT BLOOD REQUIREMENT
+        </span>
+
+        <h1>
+            Emergency Blood Request
+        </h1>
+
+        <p>
+            Submit a blood request and help suitable donors
+            respond to the patient's requirement quickly.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- MAIN FORM AREA -->
+
+<section class="emergency-main">
+
+    <div class="emergency-form-card">
+
+        <!-- FORM HEADER -->
+
+        <div class="emergency-form-heading">
+
+            <div class="emergency-form-icon">
+                🩸
+            </div>
+
+            <div>
+
+                <h2>
+                    Request Blood
+                </h2>
+
+                <p>
+                    Enter accurate patient and hospital details.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <form method="POST">
+
+
+            <!-- PATIENT INFORMATION -->
+
+            <div class="form-section-title">
+
+                <span>01</span>
+
+                <div>
+                    <h3>Patient Information</h3>
+                    <p>Provide the patient's basic details.</p>
+                </div>
+
+            </div>
+
+
+            <label>
+                Patient Name
+            </label>
+
+            <input
+                type="text"
+                name="patient_name"
+                placeholder="Enter patient's full name"
+                required
+            >
+
+
+            <div class="form-row">
+
+                <div>
+
+                    <label>
+                        Blood Group
+                    </label>
+
+                    <select name="blood_group" required>
+
+                        <option value="">
+                            Select Blood Group
+                        </option>
+
+                        <option>A+</option>
+                        <option>A-</option>
+                        <option>B+</option>
+                        <option>B-</option>
+                        <option>AB+</option>
+                        <option>AB-</option>
+                        <option>O+</option>
+                        <option>O-</option>
+
+                    </select>
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        Units Needed
+                    </label>
+
+                    <input
+                        type="number"
+                        name="units_needed"
+                        min="1"
+                        placeholder="Number of units"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- HOSPITAL INFORMATION -->
+
+            <div class="form-section-title">
+
+                <span>02</span>
+
+                <div>
+                    <h3>Hospital Information</h3>
+                    <p>Tell us where the blood is required.</p>
+                </div>
+
+            </div>
+
+
+            <label>
+                Hospital Name
+            </label>
+
+            <input
+                type="text"
+                name="hospital_name"
+                placeholder="Enter hospital name"
+                required
+            >
+
+
+            <label>
+                City
+            </label>
+
+            <input
+                type="text"
+                name="city"
+                placeholder="Enter city"
+                required
+            >
+
+
+            <!-- CONTACT INFORMATION -->
+
+            <div class="form-section-title">
+
+                <span>03</span>
+
+                <div>
+                    <h3>Contact Information</h3>
+                    <p>Provide a number for urgent communication.</p>
+                </div>
+
+            </div>
+
+
+            <label>
+                Contact Number
+            </label>
+
+            <input
+                type="tel"
+                name="contact_number"
+                placeholder="Enter contact number"
+                required
+            >
+
+
+            <!-- SUBMIT -->
+
+            <button
+                type="submit"
+                class="emergency-submit">
+                🚨 Submit Emergency Request
+            </button>
+
+
+            <p class="form-note">
+                By submitting this request, please ensure that
+                all information provided is accurate.
+            </p>
+
+        </form>
+
+    </div>
+
+
+    <!-- SIDE INFORMATION -->
+
+    <div class="emergency-side">
+
+        <div class="emergency-help-card">
+
+            <div class="help-icon">
+                ❤️
+            </div>
+
+            <h2>
+                Every minute matters.
+            </h2>
+
+            <p>
+                Your request will be added to the LifeLink
+                blood request network so registered donors
+                can respond.
+            </p>
+
+        </div>
+
+
+        <div class="emergency-info-card">
+
+            <h3>
+                Before submitting
+            </h3>
+
+            <div class="info-item">
+                <span>✓</span>
+                <p>Check the patient's name.</p>
+            </div>
+
+            <div class="info-item">
+                <span>✓</span>
+                <p>Select the correct blood group.</p>
+            </div>
+
+            <div class="info-item">
+                <span>✓</span>
+                <p>Enter the required number of units.</p>
+            </div>
+
+            <div class="info-item">
+                <span>✓</span>
+                <p>Provide a valid contact number.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BACK -->
+
+<div class="back-dashboard">
+
+    {% if session.get("hospital") %}
+
+        <a href="/hospital_dashboard">
+            ← Back to Hospital Dashboard
+        </a>
+
+    {% else %}
+
+        <a href="/dashboard">
+            ← Back to Dashboard
+        </a>
+
+    {% endif %}
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-logo">
+        🩸 LifeLink
+    </div>
+
+    <p>
+        Smart Blood Donation Network
+    </p>
+
+    <p class="copyright">
+        © 2026 LifeLink. Every Drop Saves a Life ❤️
+    </p>
+
+</footer>
+
+
+</body>
+</html>

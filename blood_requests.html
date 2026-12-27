@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Blood Requests | LifeLink</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="dashboard-nav">
+
+    <div class="dashboard-logo">
+        🩸 LifeLink
+    </div>
+
+    <div class="dashboard-links">
+
+        {% if session.get("hospital") %}
+
+            <a href="/hospital_dashboard">
+                Dashboard
+            </a>
+
+            <a href="/emergency">
+                Create Request
+            </a>
+
+            <a href="/blood_requests">
+                Blood Requests
+            </a>
+
+        {% elif session.get("user") %}
+
+            <a href="/dashboard">
+                Dashboard
+            </a>
+
+            <a href="/search">
+                Find Donor
+            </a>
+
+            <a href="/emergency">
+                Emergency
+            </a>
+
+            <a href="/profile">
+                My Profile
+            </a>
+
+        {% endif %}
+
+        <a href="/logout" class="logout-link">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= PAGE HEADER ================= -->
+
+<section class="page-header">
+
+    <p class="welcome-label">
+        BLOOD REQUESTS
+    </p>
+
+    <h1>
+        🩸 Live Blood Requests
+    </h1>
+
+    <p>
+        View patients who currently need blood and choose to help them.
+    </p>
+
+</section>
+
+
+<!-- ================= REQUESTS ================= -->
+
+<section class="requests-section">
+
+{% if requests %}
+
+    <div class="request-table-wrapper">
+
+        <table class="request-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Patient
+                    </th>
+
+                    <th>
+                        Blood Group
+                    </th>
+
+                    <th>
+                        Units
+                    </th>
+
+                    <th>
+                        Hospital
+                    </th>
+
+                    <th>
+                        City
+                    </th>
+
+                    <th>
+                        Status
+                    </th>
+
+                    <th>
+                        Action
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            {% for request in requests %}
+
+                <tr>
+
+                    <!-- PATIENT -->
+
+                    <td>
+
+                        <strong>
+                            {{ request[1] }}
+                        </strong>
+
+                    </td>
+
+
+                    <!-- BLOOD GROUP -->
+
+                    <td>
+
+                        <span class="blood-badge">
+                            {{ request[2] }}
+                        </span>
+
+                    </td>
+
+
+                    <!-- UNITS -->
+
+                    <td>
+
+                        <span class="units-badge">
+
+                            {{ request[3] }}
+
+                            Unit{% if request[3] != 1 %}s{% endif %}
+
+                        </span>
+
+                    </td>
+
+
+                    <!-- HOSPITAL -->
+
+                    <td>
+                        🏥 {{ request[4] }}
+                    </td>
+
+
+                    <!-- CITY -->
+
+                    <td>
+                        📍 {{ request[5] }}
+                    </td>
+
+
+                    <!-- STATUS -->
+
+                    <td>
+
+                        {% if request[7] == "Pending" %}
+
+                            <span class="status pending">
+                                ● Pending
+                            </span>
+
+                        {% elif request[7] == "Accepted" %}
+
+                            <span class="status accepted">
+                                ✓ Accepted
+                            </span>
+
+                        {% elif request[7] == "Completed" %}
+
+                            <span class="status completed">
+                                ✓ Completed
+                            </span>
+
+                        {% else %}
+
+                            <span class="status pending">
+                                ● {{ request[7] }}
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- ACTION -->
+
+                    <td>
+
+                        {% if session.get("hospital") %}
+
+                            <!-- HOSPITAL SIDE -->
+
+                            {% if request[7] == "Pending" %}
+
+                                <span class="status pending">
+                                    ⏳ Waiting for Donor
+                                </span>
+
+                            {% elif request[7] == "Accepted" %}
+
+                                <a href="/complete_donation/{{ request[0] }}">
+
+                                    <button class="complete-donation-button">
+
+                                        ✅ Confirm Donation
+
+                                    </button>
+
+                                </a>
+
+                            {% elif request[7] == "Completed" %}
+
+                                <span class="already-completed">
+                                    ✓ Donation Completed
+                                </span>
+
+                            {% endif %}
+
+
+                        {% elif session.get("user") %}
+
+                            <!-- DONOR SIDE -->
+
+                            {% if request[7] == "Pending" %}
+
+                                <a href="/donate/{{ request[0] }}">
+
+                                    <button class="donate-button">
+
+                                        🩸 Donate
+
+                                    </button>
+
+                                </a>
+
+                            {% elif request[7] == "Accepted" %}
+
+                                <span class="already-accepted">
+                                    ✓ Donation Accepted
+                                </span>
+
+                            {% elif request[7] == "Completed" %}
+
+                                <span class="already-completed">
+                                    ✓ Completed
+                                </span>
+
+                            {% endif %}
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+{% else %}
+
+    <!-- NO REQUESTS -->
+
+    <div class="no-requests">
+
+        <div class="no-request-icon">
+            🩸
+        </div>
+
+        <h2>
+            No Blood Requests
+        </h2>
+
+        <p>
+            There are currently no active blood requests.
+        </p>
+
+        {% if session.get("hospital") %}
+
+            <a href="/emergency"
+               class="create-request-link">
+
+                Create Emergency Request
+
+            </a>
+
+        {% endif %}
+
+    </div>
+
+{% endif %}
+
+</section>
+
+
+<!-- ================= BACK BUTTON ================= -->
+
+<div class="back-dashboard">
+
+    {% if session.get("hospital") %}
+
+        <a href="/hospital_dashboard">
+            ← Back to Hospital Dashboard
+        </a>
+
+    {% elif session.get("user") %}
+
+        <a href="/dashboard">
+            ← Back to Dashboard
+        </a>
+
+    {% endif %}
+
+</div>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-logo">
+        🩸 LifeLink
+    </div>
+
+    <p>
+        Smart Blood Donation Network
+    </p>
+
+    <p class="copyright">
+        © 2026 LifeLink. Every Drop Saves a Life ❤️
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>

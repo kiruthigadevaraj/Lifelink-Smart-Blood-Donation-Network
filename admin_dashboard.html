@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | LifeLink</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="dashboard-nav">
+
+    <div class="dashboard-logo">
+        🩸 LifeLink
+    </div>
+
+    <div class="dashboard-links">
+
+        <a href="/admin_dashboard">
+            Dashboard
+        </a>
+
+        <a href="/view_donors">
+            Donors
+        </a>
+
+        <a href="/view_hospitals">
+            Hospitals
+        </a>
+
+        <a href="/blood_requests">
+            Requests
+        </a>
+
+        <a href="/logout" class="logout-link">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- WELCOME -->
+
+<section class="admin-dashboard-welcome">
+
+    <p class="welcome-label">
+        ADMINISTRATION
+    </p>
+
+    <h1>
+        Welcome, Admin 👨‍💼
+    </h1>
+
+    <p>
+        Manage and monitor the LifeLink blood donation network.
+    </p>
+
+</section>
+
+
+<!-- STATISTICS -->
+
+<section class="admin-stats-section">
+
+    <div class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            👥
+        </div>
+
+        <div>
+            <h3>Total Donors</h3>
+            <h2>{{ total_donors }}</h2>
+        </div>
+
+    </div>
+
+
+    <div class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            🏥
+        </div>
+
+        <div>
+            <h3>Hospitals</h3>
+            <h2>{{ total_hospitals }}</h2>
+        </div>
+
+    </div>
+
+
+    <div class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            🩸
+        </div>
+
+        <div>
+            <h3>Blood Requests</h3>
+            <h2>{{ total_requests }}</h2>
+        </div>
+
+    </div>
+
+
+    <div class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            ✅
+        </div>
+
+        <div>
+            <h3>Donations</h3>
+            <h2>{{ total_donations }}</h2>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MANAGEMENT -->
+
+<section class="admin-management-section">
+
+    <h2>Manage LifeLink</h2>
+
+    <p class="section-description">
+        Access and manage the major sections of the platform.
+    </p>
+
+
+    <div class="admin-management-grid">
+
+
+        <div class="admin-management-card">
+
+            <div class="admin-management-icon">
+                👥
+            </div>
+
+            <h3>Manage Donors</h3>
+
+            <p>
+                View registered donors and manage donor records.
+            </p>
+
+            <a href="/view_donors">
+                <button>
+                    View Donors
+                </button>
+            </a>
+
+        </div>
+
+
+        <div class="admin-management-card">
+
+            <div class="admin-management-icon">
+                🏥
+            </div>
+
+            <h3>Manage Hospitals</h3>
+
+            <p>
+                View hospitals registered with LifeLink.
+            </p>
+
+            <a href="/view_hospitals">
+                <button>
+                    View Hospitals
+                </button>
+            </a>
+
+        </div>
+
+
+        <div class="admin-management-card">
+
+            <div class="admin-management-icon">
+                🩸
+            </div>
+
+            <h3>Blood Requests</h3>
+
+            <p>
+                Monitor blood requests and their current status.
+            </p>
+
+            <a href="/blood_requests">
+                <button>
+                    View Requests
+                </button>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ADMIN MESSAGE -->
+
+<section class="admin-message">
+
+    <div>
+
+        <h2>
+            LifeLink Network Overview ❤️
+        </h2>
+
+        <p>
+            Monitor donors, hospitals and blood requirements
+            from one centralized dashboard.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-logo">
+        🩸 LifeLink
+    </div>
+
+    <p>
+        Smart Blood Donation Network
+    </p>
+
+    <p class="copyright">
+        © 2026 LifeLink. Every Drop Saves a Life ❤️
+    </p>
+
+</footer>
+
+</body>
+</html>

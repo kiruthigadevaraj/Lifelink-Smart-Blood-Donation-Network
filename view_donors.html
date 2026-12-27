@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registered Donors | LifeLink</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="dashboard-nav">
+
+    <div class="dashboard-logo">
+        🩸 LifeLink
+    </div>
+
+    <div class="dashboard-links">
+
+        <a href="/admin_dashboard">
+            Dashboard
+        </a>
+
+        <a href="/view_donors">
+            Donors
+        </a>
+
+        <a href="/view_hospitals">
+            Hospitals
+        </a>
+
+        <a href="/blood_requests">
+            Requests
+        </a>
+
+        <a href="/logout" class="logout-link">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- PAGE HEADER -->
+
+<section class="page-header">
+
+    <p class="welcome-label">
+        DONOR MANAGEMENT
+    </p>
+
+    <h1>👥 Registered Donors</h1>
+
+    <p>
+        View and manage donors registered on the LifeLink network.
+    </p>
+
+</section>
+
+
+<!-- DONOR TABLE -->
+
+<section class="admin-table-section">
+
+    {% if donors %}
+
+    <div class="admin-table-wrapper">
+
+        <table class="admin-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Name</th>
+
+                    <th>Blood Group</th>
+
+                    <th>Phone</th>
+
+                    <th>City</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            {% for donor in donors %}
+
+                <tr>
+
+                    <td>
+                        {{ donor[0] }}
+                    </td>
+
+                    <td>
+                        <strong>
+                            {{ donor[1] }}
+                        </strong>
+                    </td>
+
+                    <td>
+
+                        <span class="admin-blood-badge">
+                            {{ donor[2] }}
+                        </span>
+
+                    </td>
+
+                    <td>
+                        {{ donor[3] }}
+                    </td>
+
+                    <td>
+                        {{ donor[4] }}
+                    </td>
+
+                    <td>
+
+                        <a href="/delete/{{ donor[0] }}">
+
+                            <button class="delete-donor-button">
+                                🗑️ Delete
+                            </button>
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="admin-no-data">
+
+        <div class="admin-no-data-icon">
+            👥
+        </div>
+
+        <h2>No Donors Registered</h2>
+
+        <p>
+            There are currently no donors in the LifeLink system.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+
+<!-- BACK -->
+
+<div class="admin-back">
+
+    <a href="/admin_dashboard">
+        ← Back to Admin Dashboard
+    </a>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-logo">
+        🩸 LifeLink
+    </div>
+
+    <p>
+        Smart Blood Donation Network
+    </p>
+
+    <p class="copyright">
+        © 2026 LifeLink. Every Drop Saves a Life ❤️
+    </p>
+
+</footer>
+
+
+</body>
+</html>

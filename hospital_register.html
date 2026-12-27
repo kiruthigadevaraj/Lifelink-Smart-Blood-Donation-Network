@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hospital Registration | LifeLink</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="dashboard-nav">
+
+    <div class="dashboard-logo">
+        🩸 LifeLink
+    </div>
+
+    <div class="dashboard-links">
+        <a href="/">Home</a>
+        <a href="/search">Find Donor</a>
+        <a href="/emergency">Emergency</a>
+        <a href="/hospital_login">Hospital Login</a>
+    </div>
+
+</nav>
+
+
+<section class="page-header">
+
+    <p class="welcome-label">HOSPITAL NETWORK</p>
+
+    <h1>🏥 Register Your Hospital</h1>
+
+    <p>
+        Join LifeLink and connect with blood donors quickly
+        during emergency requirements.
+    </p>
+
+</section>
+
+
+<section class="hospital-register-section">
+
+    <div class="hospital-register-card">
+
+        <div class="hospital-form-title">
+
+            <div class="hospital-icon">
+                🏥
+            </div>
+
+            <div>
+                <h2>Hospital Registration</h2>
+                <p>
+                    Enter your hospital details to create an account.
+                </p>
+            </div>
+
+        </div>
+
+
+        <form method="POST">
+
+            <label>Hospital Name</label>
+
+            <input
+                type="text"
+                name="hospital_name"
+                placeholder="Enter hospital name"
+                required
+            >
+
+
+            <label>Email Address</label>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter hospital email"
+                required
+            >
+
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Create a password"
+                required
+            >
+
+
+            <label>Phone Number</label>
+
+            <input
+                type="tel"
+                name="phone"
+                placeholder="Enter contact number"
+                required
+            >
+
+
+            <label>City</label>
+
+            <input
+                type="text"
+                name="city"
+                placeholder="Enter hospital city"
+                required
+            >
+
+
+            <button type="submit" class="hospital-register-button">
+                🏥 Register Hospital
+            </button>
+
+        </form>
+
+
+        <div class="hospital-login-link">
+
+            <p>
+                Already registered?
+                <a href="/hospital_login">
+                    Login here
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <div class="footer-logo">
+        🩸 LifeLink
+    </div>
+
+    <p>
+        Smart Blood Donation Network
+    </p>
+
+    <p class="copyright">
+        © 2026 LifeLink. Every Drop Saves a Life ❤️
+    </p>
+
+</footer>
+
+</body>
+</html>

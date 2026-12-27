@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | LifeLink</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="dashboard-nav">
+
+    <div class="dashboard-logo">
+        🩸 LifeLink
+    </div>
+
+    <div class="dashboard-links">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/search">Find Donor</a>
+        <a href="/emergency">Emergency</a>
+        <a href="/profile">My Profile</a>
+        <a href="/logout" class="logout-link">Logout</a>
+    </div>
+
+</nav>
+
+
+<!-- PAGE HEADER -->
+
+<section class="page-header">
+
+    <p class="welcome-label">MY ACCOUNT</p>
+
+    <h1>👤 My Profile</h1>
+
+    <p>
+        View your donor information and manage your availability.
+    </p>
+
+</section>
+
+
+<!-- PROFILE -->
+
+<section class="profile-section">
+
+    <div class="profile-card">
+
+        <!-- PROFILE HEADER -->
+
+        <div class="profile-card-header">
+
+            <div class="profile-avatar">
+                👤
+            </div>
+
+            <div>
+                <h2>{{ donor[0] }}</h2>
+                <p>Registered Blood Donor</p>
+            </div>
+
+        </div>
+
+
+        <!-- INFORMATION -->
+
+        <div class="profile-details">
+
+            <div class="profile-item">
+                <span>Name</span>
+                <strong>{{ donor[0] }}</strong>
+            </div>
+
+            <div class="profile-item">
+                <span>Age</span>
+                <strong>{{ donor[1] }}</strong>
+            </div>
+
+            <div class="profile-item">
+                <span>Gender</span>
+                <strong>{{ donor[2] }}</strong>
+            </div>
+
+            <div class="profile-item">
+                <span>Blood Group</span>
+                <strong class="profile-blood">
+                    {{ donor[3] }}
+                </strong>
+            </div>
+
+            <div class="profile-item">
+                <span>Phone</span>
+                <strong>{{ donor[4] }}</strong>
+            </div>
+
+            <div class="profile-item">
+                <span>Email</span>
+                <strong>{{ donor[5] }}</strong>
+            </div>
+
+            <div class="profile-item">
+                <span>City</span>
+                <strong>{{ donor[6] }}</strong>
+            </div>
+
+            <div class="profile-item">
+                <span>Availability</span>
+
+                {% if donor[7] == "Yes" %}
+
+                    <strong class="available">
+                        ● Available
+                    </strong>
+
+                {% else %}
+
+                    <strong class="not-available">
+                        ● Not Available
+                    </strong>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- ACTIONS -->
+
+        <div class="profile-actions">
+
+            <a href="/edit_profile">
+                <button class="edit-profile-button">
+                    ✏️ Edit Profile
+                </button>
+            </a>
+
+            <a href="/dashboard">
+                <button class="back-profile-button">
+                    ← Back to Dashboard
+                </button>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-logo">
+        🩸 LifeLink
+    </div>
+
+    <p>
+        Smart Blood Donation Network
+    </p>
+
+    <p class="copyright">
+        © 2026 LifeLink. Every Drop Saves a Life ❤️
+    </p>
+
+</footer>
+
+</body>
+</html>

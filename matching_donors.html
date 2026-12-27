@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Matching Donors | LifeLink</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="dashboard-nav">
+
+    <div class="dashboard-logo">
+        🩸 LifeLink
+    </div>
+
+    <div class="dashboard-links">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/search">Find Donor</a>
+        <a href="/emergency">Emergency</a>
+        <a href="/profile">My Profile</a>
+        <a href="/logout" class="logout-link">Logout</a>
+    </div>
+
+</nav>
+
+
+<section class="matching-header">
+
+    <p class="welcome-label">
+        🩸 DONOR MATCHING
+    </p>
+
+    <h1>
+        Matching Donors Found
+    </h1>
+
+    <p>
+        Available donors matching
+        <strong>{{ blood_group }}</strong>
+        in
+        <strong>{{ city }}</strong>
+        for patient
+        <strong>{{ patient_name }}</strong>.
+    </p>
+
+</section>
+
+
+<section class="matching-section">
+
+{% if donors %}
+
+    <div class="matching-success">
+
+        <div class="matching-success-icon">
+            ✓
+        </div>
+
+        <div>
+            <h2>{{ donors|length }} Matching Donor{% if donors|length != 1 %}s{% endif %} Found</h2>
+
+            <p>
+                These donors have the required blood group,
+                are available, and are located in the selected city.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="matching-grid">
+
+        {% for donor in donors %}
+
+        <div class="matching-donor-card">
+
+            <div class="matching-card-top">
+
+                <div class="matching-avatar">
+                    👤
+                </div>
+
+                <div>
+                    <h3>{{ donor[0] }}</h3>
+
+                    <p>
+                        📍 {{ donor[4] }}
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="matching-details">
+
+                <div class="matching-detail">
+
+                    <span>Blood Group</span>
+
+                    <strong class="matching-blood">
+                        {{ donor[2] }}
+                    </strong>
+
+                </div>
+
+
+                <div class="matching-detail">
+
+                    <span>Age</span>
+
+                    <strong>
+                        {{ donor[1] }}
+                    </strong>
+
+                </div>
+
+
+                <div class="matching-detail">
+
+                    <span>Phone</span>
+
+                    <strong>
+                        {{ donor[3] }}
+                    </strong>
+
+                </div>
+
+
+                <div class="matching-detail">
+
+                    <span>Availability</span>
+
+                    <strong class="matching-available">
+                        ● Available
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <a href="tel:{{ donor[3] }}"
+               class="contact-donor-button">
+
+                📞 Contact Donor
+
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+{% else %}
+
+    <div class="no-matching-donors">
+
+        <div class="no-matching-icon">
+            🩸
+        </div>
+
+        <h2>
+            No Matching Donors Found
+        </h2>
+
+        <p>
+            We couldn't find an available
+            {{ blood_group }} donor in {{ city }} right now.
+        </p>
+
+        <p>
+            Try searching another nearby city or check again later.
+        </p>
+
+        <a href="/search" class="matching-search-button">
+            🔍 Search Donors
+        </a>
+
+    </div>
+
+{% endif %}
+
+</section>
+
+
+<div class="matching-actions">
+
+    <a href="/blood_requests">
+        View Blood Requests
+    </a>
+
+    <a href="/dashboard">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+
+<footer>
+
+    <div class="footer-logo">
+        🩸 LifeLink
+    </div>
+
+    <p>
+        Smart Blood Donation Network
+    </p>
+
+    <p class="copyright">
+        © 2026 LifeLink. Every Drop Saves a Life ❤️
+    </p>
+
+</footer>
+
+</body>
+</html>

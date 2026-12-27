@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | LifeLink</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="dashboard-nav">
+
+    <div class="dashboard-logo">
+        🩸 LifeLink
+    </div>
+
+    <div class="dashboard-links">
+    <a href="/">Home</a>
+    <a href="/search">Find Donor</a>
+    <a href="/emergency">Emergency</a>
+    <a href="/login">Donor Login</a>
+    <a href="/admin_login">Admin</a>
+    </div>
+
+</nav>
+
+
+<section class="page-header">
+
+    <p class="welcome-label">SYSTEM ADMINISTRATION</p>
+
+    <h1>🔐 Admin Login</h1>
+
+    <p>
+        Secure access to manage the LifeLink blood donation network.
+    </p>
+
+</section>
+
+
+<section class="admin-login-section">
+
+    <div class="admin-login-card">
+
+        <div class="admin-login-title">
+
+            <div class="admin-icon">
+                🛡️
+            </div>
+
+            <div>
+                <h2>Administrator Access</h2>
+
+                <p>
+                    Login to manage donors, hospitals and blood requests.
+                </p>
+            </div>
+
+        </div>
+
+
+        <form method="POST">
+
+            <label>Username</label>
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Enter admin username"
+                required
+            >
+
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter admin password"
+                required
+            >
+
+
+            <button type="submit" class="admin-login-button">
+                🔐 Login as Admin
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <div class="footer-logo">
+        🩸 LifeLink
+    </div>
+
+    <p>
+        Smart Blood Donation Network
+    </p>
+
+    <p class="copyright">
+        © 2026 LifeLink. Every Drop Saves a Life ❤️
+    </p>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hospital Dashboard | LifeLink</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="hospital-dashboard-page"></body>
+
+<nav class="dashboard-nav">
+
+    <div class="dashboard-logo">
+        🩸 LifeLink
+    </div>
+
+    <div class="dashboard-links">
+        <a href="/hospital_dashboard">Dashboard</a>
+        <a href="/emergency">Create Request</a>
+        <a href="/blood_requests">Blood Requests</a>
+        <a href="/logout" class="logout-link">Logout</a>
+    </div>
+
+</nav>
+
+
+<section class="dashboard-header">
+
+    <p class="welcome-label">
+        🏥 HOSPITAL PORTAL
+    </p>
+
+    <h1>
+        Welcome, {{ hospital }}
+    </h1>
+
+    <p>
+        Manage blood requirements and connect with available donors.
+    </p>
+
+</section>
+
+
+<section class="dashboard-cards">
+
+    <!-- CREATE REQUEST -->
+
+    <div class="dashboard-card">
+
+        <div class="dashboard-card-icon">
+            🚨
+        </div>
+
+        <h2>
+            Create Blood Request
+        </h2>
+
+        <p>
+            Submit an emergency blood requirement for a patient.
+        </p>
+
+        <a href="/emergency" class="dashboard-card-button">
+            Create Request →
+        </a>
+
+    </div>
+
+
+    <!-- VIEW REQUESTS -->
+
+    <div class="dashboard-card">
+
+        <div class="dashboard-card-icon">
+            🩸
+        </div>
+
+        <h2>
+            Blood Requests
+        </h2>
+
+        <p>
+            View active blood requests and their current status.
+        </p>
+
+        <a href="/blood_requests" class="dashboard-card-button">
+            View Requests →
+        </a>
+
+    </div>
+
+
+    <!-- FIND DONOR -->
+
+    <div class="dashboard-card">
+
+        <div class="dashboard-card-icon">
+            🔍
+        </div>
+
+        <h2>
+            Find Donor
+        </h2>
+
+        <p>
+            Search for available donors based on blood group and city.
+        </p>
+
+        <a href="/search" class="dashboard-card-button">
+            Find Donor →
+        </a>
+
+    </div>
+
+</section>
+
+
+<section class="hospital-dashboard-info">
+
+    <div>
+
+        <span class="small-title">
+            LIFELINK HOSPITAL NETWORK
+        </span>
+
+        <h2>
+            Faster blood matching when every minute matters.
+        </h2>
+
+        <p>
+            Create a request, find compatible donors and manage
+            blood requirements through one platform.
+        </p>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <div class="footer-logo">
+        🩸 LifeLink
+    </div>
+
+    <p>
+        Smart Blood Donation Network
+    </p>
+
+    <p class="copyright">
+        © 2026 LifeLink. Every Drop Saves a Life ❤️
+    </p>
+
+</footer>
+
+</body>
+</html>
